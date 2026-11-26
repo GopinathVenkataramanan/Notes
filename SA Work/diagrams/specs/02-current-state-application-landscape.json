@@ -1,0 +1,75 @@
+{
+  "title": "Current-State Application Landscape",
+  "subtitle": "Diagram 02  |  L2 application components  |  Legacy claims platform (example)  |  Technology complexity behind SYS-001",
+  "header_right": ["Client Solution Architecture", "SaaS Replacement Discovery Pack"],
+  "page_name": "02 Current-State Landscape",
+  "zones": [
+    {"id": "users", "kind": "actors", "title": "Users and channels", "columns": 1, "groups": [
+      {"row": 0, "cards": [{"id": "U1", "title": "Internal users", "sub": "Claims officers, managers", "kind": "user", "icon": "person"}]},
+      {"row": 1, "cards": [{"id": "U2", "title": "Customers and partners", "sub": "Internet access", "kind": "user", "icon": "people"}]}
+    ]},
+    {"id": "pres", "kind": "client", "title": "Presentation tier", "note": "on-premises", "columns": 1, "groups": [
+      {"row": 0, "label": "Staff channel", "cards": [{"id": "WEB", "title": "Web application", "sub": "Internal staff UI", "kind": "system", "icon": "window"}]},
+      {"row": 1, "label": "Customer channel", "cards": [{"id": "PORTAL", "title": "Customer portal", "sub": "External self-service", "kind": "system", "icon": "globe"}]}
+    ]},
+    {"id": "app", "kind": "client", "title": "Application tier", "note": "SYS-001, end of life", "columns": 3, "card_width": 2.15, "groups": [
+      {"row": 0, "rows": 2, "label": "Core application", "cards": [
+        {"id": "CORE", "col": 0, "span": 3, "rowspan": 2, "title": "Legacy claims engine", "sub": "Claims lifecycle, case management, payments logic", "ref": "SYS-001", "kind": "system", "icon": "server"}]},
+      {"row": 2, "label": "Processing engines", "cards": [
+        {"id": "WF", "col": 0, "title": "Workflow engine", "sub": "Task routing", "kind": "system", "icon": "flow"},
+        {"id": "RULE", "col": 1, "title": "Business rules engine", "sub": "Decision logic", "kind": "system", "icon": "gear"},
+        {"id": "BATCH", "col": 2, "title": "Batch processing", "sub": "Scheduled jobs", "kind": "system", "icon": "gear"}]},
+      {"row": 3, "label": "Infrastructure (hosts all tiers)", "cards": [
+        {"id": "VM", "col": 0, "title": "Virtual machines and OS", "sub": "Windows / Linux servers", "kind": "network", "icon": "server"},
+        {"id": "MON", "col": 1, "title": "Monitoring", "sub": "Infrastructure alerts", "kind": "ops", "icon": "chart"}]}
+    ]},
+    {"id": "integ", "kind": "client", "title": "Integration middleware", "note": "on-premises", "columns": 1, "groups": [
+      {"row": 3, "label": "Service bus", "cards": [{"id": "ESB", "title": "Enterprise service bus", "sub": "Sync APIs to CRM (INT-001)", "kind": "integration", "icon": "nodes"}]},
+      {"row": 4, "label": "API exposure", "cards": [{"id": "APIGW", "title": "API gateway", "sub": "Partner-facing APIs", "kind": "integration", "icon": "gateway"}]},
+      {"row": 5, "label": "Messaging", "cards": [{"id": "MQ", "title": "Message queue", "sub": "Asynchronous events", "kind": "integration", "icon": "queue"}]}
+    ]},
+    {"id": "data", "kind": "client", "title": "Data tier", "note": "on-premises", "columns": 1, "groups": [
+      {"row": 0, "label": "Transactional", "cards": [{"id": "DB", "title": "Relational database", "sub": "SQL Server, 400 GB", "ref": "DATA-001", "kind": "data", "icon": "db"}]},
+      {"row": 1, "label": "Content", "cards": [{"id": "DOC", "title": "Document store", "sub": "File share / ECM, 8 TB", "ref": "DATA-002", "kind": "data", "icon": "folder"}]},
+      {"row": 2, "label": "Analytics", "cards": [{"id": "DW", "title": "Data warehouse", "sub": "Reporting history", "kind": "data", "icon": "db"}]},
+      {"row": 3, "label": "Resilience", "cards": [{"id": "BACKUP", "title": "Backup and DR", "sub": "Nightly backups, DR site", "kind": "ops", "icon": "lock"}]}
+    ]}
+  ],
+  "flows": [
+    {"from": "U1", "to": "WEB", "step": 1},
+    {"from": "U2", "to": "PORTAL", "step": 1},
+    {"from": "WEB", "to": "CORE", "step": 2},
+    {"from": "PORTAL", "to": "CORE", "step": 2},
+    {"from": "CORE", "to": "WF", "step": 3},
+    {"from": "CORE", "to": "RULE", "step": 3},
+    {"from": "CORE", "to": "BATCH", "step": 3},
+    {"from": "CORE", "to": "DB", "step": 4, "label": "SQL"},
+    {"from": "CORE", "to": "DOC", "step": 4, "label": "File share"},
+    {"from": "BATCH", "to": "DW", "step": 5, "style": "async", "label": "Nightly load"},
+    {"from": "CORE", "to": "ESB", "step": 6},
+    {"from": "APIGW", "to": "CORE", "step": 6},
+    {"from": "CORE", "to": "MQ", "step": 6, "style": "async"},
+    {"from": "DB", "to": "BACKUP", "step": 7, "style": "async"},
+    {"from": "MON", "to": "VM", "step": 8}
+  ],
+  "steps": [
+    {"n": 1, "text": "Internal users work in the web application; customers and partners use the customer portal over the internet."},
+    {"n": 2, "text": "Both channels call the legacy claims engine (SYS-001), which holds all claims and payments logic."},
+    {"n": 3, "text": "The engine delegates task routing, decision rules and scheduled jobs to three embedded engines. All are in replacement scope."},
+    {"n": 4, "text": "Claims data and documents live in on-premises stores (DATA-001, DATA-002). Both feed the migration inventory."},
+    {"n": 5, "text": "Batch jobs load the data warehouse nightly. The SaaS equivalent is a delta feed to the data platform (EAS-I04)."},
+    {"n": 6, "text": "The engine calls the ESB, takes partner calls from the API gateway and publishes to the message queue."},
+    {"n": 7, "text": "The database is backed up nightly to the DR site. These assets enter the decommissioning inventory (DEC-030)."},
+    {"n": 8, "text": "Monitoring watches the virtual machines that host every tier. Hosting is retired after the read-only period."}
+  ],
+  "note": "Components are what the Technical BA documented. Each one needs a disposition: replaced by SaaS, re-integrated or retired (doc 10).",
+  "ref_legend": "Element ID (doc 13)",
+  "meta": {
+    "Diagram": "02  |  L2 application components",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/Current-State\nApplication Landscape.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

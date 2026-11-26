@@ -1,0 +1,69 @@
+{
+  "title": "Current-State System Context",
+  "subtitle": "Diagram 01  |  L1 system context  |  Claims SaaS replacement (example)  |  What exists today and what the replacement touches",
+  "header_right": ["Client Solution Architecture", "SaaS Replacement Discovery Pack"],
+  "page_name": "01 Current-State Context",
+  "zones": [
+    {"id": "users", "kind": "actors", "title": "Users and channels", "columns": 1, "groups": [
+      {"row": 0, "cards": [{"id": "U1", "title": "Claims officers", "sub": "Internal, case handling", "kind": "user", "icon": "person"}]},
+      {"row": 1, "cards": [{"id": "U2", "title": "Claims managers", "sub": "Internal, approvals", "kind": "user", "icon": "person"}]},
+      {"row": 2, "cards": [{"id": "U3", "title": "Customers and partners", "sub": "Web portal access", "kind": "user", "icon": "people"}]}
+    ]},
+    {"id": "dc", "kind": "client", "title": "Client on-premises data centre", "note": "replace, then retire", "columns": 2, "groups": [
+      {"row": 0, "rows": 3, "label": "Legacy claims platform", "cards": [
+        {"id": "APP", "col": 0, "span": 2, "rowspan": 3, "title": "Legacy claims application", "sub": "End of life, on-premises, all claims processing", "ref": "SYS-001", "kind": "system", "icon": "server"}]},
+      {"row": 3, "label": "Claims data", "cards": [
+        {"id": "DOC", "col": 0, "title": "Document repository", "sub": "File share / ECM, 8 TB", "ref": "DATA-002", "kind": "data", "icon": "folder"},
+        {"id": "DB", "col": 1, "title": "Claims database", "sub": "SQL Server, 400 GB", "ref": "DATA-001", "kind": "data", "icon": "db"}]}
+    ]},
+    {"id": "ent", "kind": "client", "title": "Enterprise systems", "note": "retained, re-integrated", "columns": 1, "groups": [
+      {"row": 0, "label": "Identity", "cards": [
+        {"id": "IDP", "title": "Identity provider", "sub": "Microsoft Entra ID", "ref": "SYS-004", "kind": "identity", "icon": "shield"}]},
+      {"row": 1, "label": "Customer", "cards": [
+        {"id": "CRM", "title": "CRM", "sub": "Customer and party records", "ref": "SYS-002", "kind": "system", "icon": "crm"}]},
+      {"row": 2, "label": "Finance", "cards": [
+        {"id": "FIN", "title": "Finance / ERP", "sub": "Payments, GL postings", "ref": "SYS-003", "kind": "system", "icon": "coins"}]},
+      {"row": 3, "label": "Reporting", "cards": [
+        {"id": "REP", "title": "Reporting platform", "sub": "Enterprise BI", "ref": "SYS-006", "kind": "report", "icon": "pie"}]}
+    ]},
+    {"id": "ext", "kind": "external", "title": "External services", "note": "third party", "columns": 1, "groups": [
+      {"row": 4, "label": "Payments", "cards": [
+        {"id": "PAY", "title": "Payment gateway", "sub": "Card and bank payments", "ref": "SYS-005", "kind": "external", "icon": "globe"}]}
+    ]}
+  ],
+  "trust_boundaries": [
+    {"between": ["ent", "ext"], "label": "Internet", "note": "Third-party network, TLS"}
+  ],
+  "flows": [
+    {"from": "U1", "to": "APP", "step": 1},
+    {"from": "U2", "to": "APP", "step": 1},
+    {"from": "U3", "to": "APP", "step": 1},
+    {"from": "APP", "to": "DB", "step": 2},
+    {"from": "APP", "to": "DOC", "step": 2},
+    {"from": "APP", "to": "IDP", "step": 3, "label": "LDAP / Kerberos (INT-003)"},
+    {"from": "APP", "to": "CRM", "step": 4, "label": "Sync API via ESB (INT-001)"},
+    {"from": "CRM", "to": "APP", "step": 4, "style": "async"},
+    {"from": "APP", "to": "FIN", "step": 5, "style": "async", "label": "Daily batch file (INT-002)"},
+    {"from": "REP", "to": "DB", "step": 6, "style": "async", "label": "Nightly DB extract (INT-005)"},
+    {"from": "APP", "to": "PAY", "step": 7, "label": "Payment API (INT-004)"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Claims officers, managers, customers and partners all use the legacy claims application (SYS-001)."},
+    {"n": 2, "text": "The application stores claims in the claims database and files in the document repository (DATA-001, DATA-002)."},
+    {"n": 3, "text": "Users authenticate against the identity provider through LDAP / Kerberos (INT-003). Replaced by SSO in the target."},
+    {"n": 4, "text": "Customer lookups and updates run through the ESB to CRM in real time, with updates flowing back (INT-001)."},
+    {"n": 5, "text": "Claim payments and GL postings go to Finance / ERP as a daily batch file (INT-002)."},
+    {"n": 6, "text": "The reporting platform pulls a nightly extract directly from the claims database (INT-005). Prohibited in the target (EAS-I05)."},
+    {"n": 7, "text": "Payments are processed through the external payment gateway API (INT-004). Target disposition to confirm (SYS-005)."}
+  ],
+  "note": "Current state as documented by the Technical BA. Every interface here needs a target disposition in the integration catalogue (Gate 1 item 1.4).",
+  "ref_legend": "Element ID (doc 13)",
+  "meta": {
+    "Diagram": "01  |  L1 system context",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/current-state-\nsystem-context.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

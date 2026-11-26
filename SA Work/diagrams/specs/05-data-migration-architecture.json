@@ -1,0 +1,64 @@
+{
+  "title": "Data Migration Architecture",
+  "subtitle": "Diagram 05  |  L2 migration flow  |  Claims SaaS replacement (example)  |  Extract, transform, load and reconcile legacy data",
+  "header_right": ["Client Solution Architecture", "SaaS Replacement Discovery Pack"],
+  "page_name": "05 Data Migration",
+  "zones": [
+    {"id": "legacy", "kind": "client", "title": "On-premises legacy", "note": "SYS-001, read-only extract", "columns": 1, "groups": [
+      {"row": 0, "label": "Claims data", "cards": [{"id": "DB", "title": "Claims database", "sub": "400 GB, 1.2 M claims", "ref": "DATA-001", "kind": "data", "icon": "db"}]},
+      {"row": 1, "label": "Documents", "cards": [{"id": "DOC", "title": "Document repository", "sub": "8 TB linked documents", "ref": "DATA-002", "kind": "data", "icon": "folder"}]},
+      {"row": 2, "label": "History", "cards": [{"id": "HIST", "title": "Historical records", "sub": "150 GB, archive scope", "ref": "DATA-003", "kind": "data", "icon": "db"}]}
+    ]},
+    {"id": "mig", "kind": "shared", "title": "Migration services", "note": "shared client / vendor (doc 08)", "columns": 2, "groups": [
+      {"row": 0, "label": "Extract and land", "cards": [
+        {"id": "EXT", "col": 0, "title": "Data extraction", "sub": "Read-only, time-boxed (EXC-001)", "kind": "integration", "icon": "gear"},
+        {"id": "STAGE", "col": 1, "title": "Staging area", "sub": "Encrypted, access-controlled", "kind": "data", "icon": "db"}]},
+      {"row": 1, "label": "Prepare", "cards": [
+        {"id": "MAP", "col": 0, "title": "Transformation and mapping", "sub": "Legacy to SaaS model", "kind": "integration", "icon": "flow"},
+        {"id": "CLEAN", "col": 1, "title": "Data cleansing", "sub": "Quality rules, de-duplication", "kind": "integration", "icon": "gear"}]},
+      {"row": 2, "label": "Assure", "cards": [
+        {"id": "VALID", "col": 0, "title": "Validation and reconciliation", "sub": "Counts, control totals", "kind": "security", "icon": "claims"}]}
+    ]},
+    {"id": "saas", "kind": "vendor", "title": "Vendor SaaS", "note": "SYS-010", "columns": 1, "groups": [
+      {"row": 1, "label": "Target store", "cards": [{"id": "TGT", "title": "SaaS data store", "sub": "Residency per SAR-003", "ref": "DATA-010", "kind": "data", "icon": "db"}]},
+      {"row": 2, "label": "Load", "cards": [{"id": "LOAD", "title": "Bulk import / APIs", "sub": "Stated throughput (SAR-033)", "ref": "INT-901", "kind": "app", "icon": "api"}]},
+      {"row": 3, "label": "Archive", "cards": [{"id": "ARCH", "title": "Historical archive", "sub": "Location per DEC-020", "ref": "DATA-011", "kind": "data", "icon": "folder"}]}
+    ]}
+  ],
+  "trust_boundaries": [
+    {"between": ["mig", "saas"], "label": "Internet or private connectivity", "note": "TLS 1.2+, scoped migration identity"}
+  ],
+  "flows": [
+    {"from": "DB", "to": "EXT", "step": 1},
+    {"from": "DOC", "to": "EXT", "step": 1},
+    {"from": "HIST", "to": "EXT", "step": 1},
+    {"from": "EXT", "to": "STAGE", "step": 2},
+    {"from": "STAGE", "to": "CLEAN", "step": 3},
+    {"from": "CLEAN", "to": "MAP", "step": 4},
+    {"from": "MAP", "to": "VALID", "step": 5},
+    {"from": "VALID", "to": "LOAD", "step": 6, "label": "Validated load files"},
+    {"from": "LOAD", "to": "TGT", "step": 6},
+    {"from": "VALID", "to": "TGT", "step": 7, "style": "async", "label": "Post-load reconciliation"},
+    {"from": "VALID", "to": "ARCH", "step": 8, "style": "async", "label": "Archive scope"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Extraction reads the legacy stores read-only. Any direct DB extract is a time-boxed exception (EXC-001), removed at cutover."},
+    {"n": 2, "text": "Extracts land in an encrypted, access-controlled staging area for profiling."},
+    {"n": 3, "text": "Cleansing applies the agreed data-quality rules and removes duplicates."},
+    {"n": 4, "text": "Transformation maps legacy entities to the SaaS model, using the Technical BA mapping keyed by DATA-IDs."},
+    {"n": 5, "text": "Validation checks record counts and control totals before anything is loaded."},
+    {"n": 6, "text": "Validated data is loaded through the vendor bulk import or APIs (INT-901, SAR-033). No direct database writes (EAS-I05)."},
+    {"n": 7, "text": "Reconciliation compares the loaded data with the source. Run in at least 2 dress rehearsals before cutover (DEC-011)."},
+    {"n": 8, "text": "History outside the migration scope goes to the historical archive (DATA-011). Location decided under DEC-020."}
+  ],
+  "note": "Migration scope by entity and age is defined in DEC-001. Each migration object is estimated separately (Gate 3 item 3.3).",
+  "ref_legend": "Element ID (doc 13)",
+  "meta": {
+    "Diagram": "05  |  L2 migration flow",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/Data Migration\nArchitecture.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

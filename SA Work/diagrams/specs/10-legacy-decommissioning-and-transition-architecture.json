@@ -1,0 +1,56 @@
+{
+  "title": "Legacy Decommissioning and Transition Architecture",
+  "subtitle": "Diagram 10  |  Conceptual transition  |  Claims SaaS replacement (example)  |  Migration, coexistence, cutover and retirement",
+  "header_right": ["Client Solution Architecture", "SaaS Replacement Discovery Pack"],
+  "page_name": "10 Decommissioning",
+  "zones": [
+    {"id": "legacy", "kind": "client", "title": "Legacy on-premises", "note": "SYS-001", "columns": 1, "groups": [
+      {"row": 0, "label": "Live", "cards": [{"id": "APP", "title": "Legacy on-prem application", "sub": "System of record until cutover", "ref": "SYS-001", "kind": "system", "icon": "server"}]},
+      {"row": 1, "label": "Read-only", "cards": [{"id": "RO", "title": "Legacy read-only / archive", "sub": "Defined period (DEC-021)", "kind": "data", "icon": "folder"}]},
+      {"row": 2, "label": "Retire", "cards": [{"id": "DECOM", "title": "Legacy decommissioning", "sub": "Inventory, disposal, sign-off", "kind": "ops", "icon": "gear"}]}
+    ]},
+    {"id": "trans", "kind": "shared", "title": "Transition activities", "note": "client and vendor", "columns": 2, "groups": [
+      {"row": 0, "label": "Migrate", "cards": [
+        {"id": "HEX", "col": 0, "title": "Historical data extraction", "sub": "Scope per DEC-001", "kind": "integration", "icon": "gear"},
+        {"id": "MIG", "col": 1, "title": "Data migration", "sub": "2+ dress rehearsals (DEC-011)", "ref": "INT-901", "kind": "integration", "icon": "flow"}]},
+      {"row": 1, "label": "Assure and switch", "cards": [
+        {"id": "CUT", "col": 0, "title": "Business cutover", "sub": "Go / no-go, rollback (DEC-012)", "kind": "system", "icon": "claims"},
+        {"id": "VAL", "col": 1, "title": "Validation and reconciliation", "sub": "Counts and control totals", "kind": "security", "icon": "claims"}]}
+    ]},
+    {"id": "saas", "kind": "vendor", "title": "Target SaaS", "note": "SYS-010", "columns": 1, "groups": [
+      {"row": 0, "label": "Live", "cards": [{"id": "SAAS", "title": "SaaS platform", "sub": "System of record after cutover", "ref": "SYS-010", "kind": "app", "icon": "claims"}]}
+    ]}
+  ],
+  "trust_boundaries": [
+    {"between": ["trans", "saas"], "label": "Internet or private connectivity", "note": "TLS 1.2+"}
+  ],
+  "flows": [
+    {"from": "APP", "to": "SAAS", "step": 7, "via": "top", "style": "async", "label": "Temporary coexistence: one system of record per entity (DEC-002)"},
+    {"from": "APP", "to": "HEX", "step": 1},
+    {"from": "HEX", "to": "MIG", "step": 2},
+    {"from": "MIG", "to": "SAAS", "step": 2},
+    {"from": "SAAS", "to": "VAL", "step": 3},
+    {"from": "VAL", "to": "CUT", "step": 4},
+    {"from": "CUT", "to": "RO", "step": 5},
+    {"from": "RO", "to": "DECOM", "step": 6}
+  ],
+  "steps": [
+    {"n": 1, "text": "Historical data is extracted from the legacy application for the agreed scope by entity and age (DEC-001)."},
+    {"n": 2, "text": "Data is migrated into the SaaS platform, with at least 2 full dress rehearsals before production (DEC-011, INT-901)."},
+    {"n": 3, "text": "Loaded data is validated and reconciled against the source before the go / no-go decision."},
+    {"n": 4, "text": "Business cutover runs in the agreed window, with approved go / no-go criteria and rollback (DEC-010, DEC-012)."},
+    {"n": 5, "text": "The legacy system becomes read-only for a defined period; archived data stays searchable (DEC-021, DEC-022)."},
+    {"n": 6, "text": "Decommissioning covers the inventory, data disposal, contract exit and sign-off (DEC-030 to DEC-033)."},
+    {"n": 7, "text": "During coexistence each entity has one system of record, and interfaces switch over in sequence (DEC-002, DEC-003)."}
+  ],
+  "note": "Historical access approach (migrate, SaaS archive, enterprise archive or read-only legacy) is decided under DEC-020.",
+  "ref_legend": "Element ID (doc 13)",
+  "meta": {
+    "Diagram": "10  |  Conceptual transition",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/Legacy Decommissioning\nand Transition Architecture.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

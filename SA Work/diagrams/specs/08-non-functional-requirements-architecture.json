@@ -1,0 +1,364 @@
+{
+  "title": "Non-Functional Requirements Architecture",
+  "subtitle": "Diagram 08  |  L2 quality attributes  |  Claims SaaS replacement (example)  |  From quality attribute to target to acceptance evidence",
+  "header_right": [
+    "Client Solution Architecture",
+    "SaaS Replacement Discovery Pack"
+  ],
+  "page_name": "08 NFR Architecture",
+  "steps_title": "How to read this diagram",
+  "zones": [
+    {
+      "id": "qa",
+      "kind": "vendor",
+      "title": "SaaS application quality attributes",
+      "note": "vendor obligations",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 0,
+          "label": "Availability",
+          "cards": [
+            {
+              "id": "AV",
+              "title": "Availability",
+              "sub": "Service hours and SLA",
+              "kind": "app",
+              "icon": "globe"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "label": "Performance",
+          "cards": [
+            {
+              "id": "PF",
+              "title": "Performance and scalability",
+              "sub": "Peak and Year 5 volumes",
+              "kind": "app",
+              "icon": "chart"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "label": "Security",
+          "cards": [
+            {
+              "id": "SC",
+              "title": "Security",
+              "sub": "Encryption, vulnerabilities",
+              "kind": "security",
+              "icon": "shield"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "label": "Resilience",
+          "cards": [
+            {
+              "id": "DR",
+              "title": "Disaster recovery and backup",
+              "sub": "Recovery objectives",
+              "kind": "ops",
+              "icon": "server"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "label": "Operations",
+          "cards": [
+            {
+              "id": "MO",
+              "title": "Monitoring",
+              "sub": "Health and incident detection",
+              "kind": "ops",
+              "icon": "gear"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "label": "Compliance",
+          "cards": [
+            {
+              "id": "AU",
+              "title": "Audit, logging and residency",
+              "sub": "Records and jurisdiction",
+              "kind": "security",
+              "icon": "doc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tgt",
+      "kind": "client",
+      "title": "Targets",
+      "note": "client-agreed values, doc 07 (example)",
+      "columns": 1,
+      "card_width": 2.9,
+      "groups": [
+        {
+          "row": 0,
+          "label": "NFR-001 to 003",
+          "cards": [
+            {
+              "id": "T1",
+              "title": "99.9% monthly, production",
+              "sub": "Maintenance outside business hours",
+              "ref": "NFR-002",
+              "kind": "system",
+              "icon": "claims"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "label": "NFR-010 to 021",
+          "cards": [
+            {
+              "id": "T2",
+              "title": "UI p95 < 2 s, API p95 < 1 s",
+              "sub": "2x peak for 1 hour",
+              "ref": "NFR-010, NFR-012",
+              "kind": "system",
+              "icon": "claims"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "label": "NFR-040 to 041",
+          "cards": [
+            {
+              "id": "T3",
+              "title": "TLS 1.2+, AES-256",
+              "sub": "Critical patches within 7 days",
+              "ref": "NFR-040, NFR-041",
+              "kind": "system",
+              "icon": "claims"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "label": "NFR-030 to 033",
+          "cards": [
+            {
+              "id": "T4",
+              "title": "RTO 4 h, RPO 15 min",
+              "sub": "Daily backups kept 35 days",
+              "ref": "NFR-030, NFR-031",
+              "kind": "system",
+              "icon": "claims"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "label": "NFR-060",
+          "cards": [
+            {
+              "id": "T5",
+              "title": "P1 detected within 15 min",
+              "sub": "Metrics to client tooling (OPS-011)",
+              "ref": "NFR-060",
+              "kind": "system",
+              "icon": "claims"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "label": "NFR-050, 051, 070",
+          "cards": [
+            {
+              "id": "T6",
+              "title": "Audit kept 7 years",
+              "sub": "SIEM < 15 min, approved locations",
+              "ref": "NFR-050, NFR-070",
+              "kind": "system",
+              "icon": "claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ver",
+      "kind": "client",
+      "title": "Acceptance evidence",
+      "note": "Gate 2 item 2.8",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 0,
+          "cards": [
+            {
+              "id": "E1",
+              "title": "Monthly SLA report",
+              "sub": "Operational acceptance",
+              "kind": "report",
+              "icon": "chart"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "cards": [
+            {
+              "id": "E2",
+              "title": "Performance and load test",
+              "sub": "Test team, pre go-live",
+              "kind": "report",
+              "icon": "chart"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cards": [
+            {
+              "id": "E3",
+              "title": "Security assurance pack",
+              "sub": "ISO 27001 / SOC 2, pen test",
+              "kind": "report",
+              "icon": "lock"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "cards": [
+            {
+              "id": "E4",
+              "title": "DR test evidence",
+              "sub": "Annual test, tenant restore",
+              "kind": "report",
+              "icon": "doc"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "cards": [
+            {
+              "id": "E5",
+              "title": "Incident records",
+              "sub": "Monitoring integration test",
+              "kind": "report",
+              "icon": "doc"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cards": [
+            {
+              "id": "E6",
+              "title": "Audit test and contract review",
+              "sub": "Residency declaration",
+              "kind": "report",
+              "icon": "doc"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "from": "AV",
+      "to": "T1",
+      "step": 1
+    },
+    {
+      "from": "T1",
+      "to": "E1",
+      "step": 4
+    },
+    {
+      "from": "PF",
+      "to": "T2",
+      "step": 1
+    },
+    {
+      "from": "T2",
+      "to": "E2",
+      "step": 4
+    },
+    {
+      "from": "SC",
+      "to": "T3",
+      "step": 1
+    },
+    {
+      "from": "T3",
+      "to": "E3",
+      "step": 4
+    },
+    {
+      "from": "DR",
+      "to": "T4",
+      "step": 2
+    },
+    {
+      "from": "T4",
+      "to": "E4",
+      "step": 4
+    },
+    {
+      "from": "MO",
+      "to": "T5",
+      "step": 2
+    },
+    {
+      "from": "T5",
+      "to": "E5",
+      "step": 4
+    },
+    {
+      "from": "AU",
+      "to": "T6",
+      "step": 3
+    },
+    {
+      "from": "T6",
+      "to": "E6",
+      "step": 4
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Each quality attribute the SaaS must deliver maps to a measurable target: availability, performance and security."
+    },
+    {
+      "n": 2,
+      "text": "Resilience and operations targets set the recovery objectives and incident detection time the subscription must meet."
+    },
+    {
+      "n": 3,
+      "text": "Audit, logging and data residency targets come from records obligations and SAR-003."
+    },
+    {
+      "n": 4,
+      "text": "Every target names its acceptance evidence. Gaps against the subscription tier are accepted or costed (Gate 2 item 2.8)."
+    }
+  ],
+  "note": "Example values only, not recommended contractual targets. Agree actual values with business, security and operations stakeholders.",
+  "ref_legend": "Requirement ID (doc 07)",
+  "meta": {
+    "Diagram": "08  |  L2 quality attributes",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/Non-Functional\nRequirements Architecture.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "title": "Updated End-to-End Backtracking",
+  "subtitle": "Diagram E4  |  Estimation governance  |  Claims SaaS replacement (example)  |  The primary architecture and estimation governance loop",
+  "header_right": ["Client Solution Architecture", "SaaS Replacement Discovery Pack"],
+  "page_name": "E4 E2E Backtracking",
+  "zones": [
+    {"id": "cost", "kind": "vendor", "title": "Vendor cost", "note": "Gate 3", "columns": 1, "groups": [
+      {"row": 0, "label": "Result", "cards": [{"id": "A", "title": "Final SaaS vendor cost", "sub": "Validated at Gate 3", "kind": "report", "icon": "coins"}]},
+      {"row": 1, "label": "Components", "cards": [{"id": "B", "title": "Cost components", "sub": "Licensing, build, migration, test, ops", "kind": "report", "icon": "chart"}]},
+      {"row": 2, "label": "Breakdown", "cards": [{"id": "C", "title": "Vendor work breakdown", "sub": "Work packages", "kind": "report", "icon": "flow"}]},
+      {"row": 3, "label": "Effort", "cards": [{"id": "D", "title": "Effort, timeline, dependencies", "sub": "By role and phase", "kind": "report", "icon": "people"}]}
+    ]},
+    {"id": "scope", "kind": "shared", "title": "Scope areas", "note": "agreed in discovery", "columns": 1, "groups": [
+      {"row": 0, "cards": [{"id": "E", "title": "Product fit-gap and configuration", "kind": "app", "icon": "claims"}]},
+      {"row": 1, "cards": [{"id": "F", "title": "Integration and technical scope", "kind": "integration", "icon": "nodes"}]},
+      {"row": 2, "cards": [{"id": "G", "title": "Data migration scope", "kind": "data", "icon": "db"}]},
+      {"row": 3, "cards": [{"id": "H", "title": "Security, NFR and compliance", "kind": "security", "icon": "shield"}]},
+      {"row": 4, "cards": [{"id": "I", "title": "Testing, cutover and transition", "kind": "ops", "icon": "flow"}]}
+    ]},
+    {"id": "inputs", "kind": "client", "title": "Discovery inputs", "note": "client-provided", "columns": 1, "card_width": 2.6, "groups": [
+      {"row": 0, "cards": [{"id": "J", "title": "Business requirements and processes", "kind": "system", "icon": "doc"}]},
+      {"row": 1, "cards": [{"id": "K", "title": "Application and integration inventory", "kind": "system", "icon": "doc"}]},
+      {"row": 2, "cards": [{"id": "L", "title": "Data inventory, quality and mapping", "kind": "system", "icon": "doc"}]},
+      {"row": 3, "cards": [{"id": "M", "title": "SaaS architecture and constraints", "kind": "system", "icon": "doc"}]},
+      {"row": 4, "cards": [{"id": "N", "title": "Test strategy and acceptance criteria", "kind": "system", "icon": "doc"}]},
+      {"row": 5, "cards": [{"id": "O", "title": "Scope, resources and constraints", "kind": "system", "icon": "doc"}]}
+    ]},
+    {"id": "teams", "kind": "client", "title": "Client teams", "note": "evidence owners", "columns": 1, "card_width": 2.1, "groups": [
+      {"row": 0, "cards": [{"id": "BA", "title": "BA team", "kind": "user", "icon": "people"}]},
+      {"row": 1, "cards": [{"id": "TBA", "title": "Technical BA", "kind": "user", "icon": "people"}]},
+      {"row": 3, "cards": [{"id": "SA", "title": "Client Solution Architect", "kind": "user", "icon": "person"}]},
+      {"row": 4, "cards": [{"id": "QA", "title": "Test team", "kind": "user", "icon": "people"}]},
+      {"row": 5, "cards": [{"id": "PM", "title": "Project team", "kind": "user", "icon": "people"}]}
+    ]},
+    {"id": "cons", "kind": "vendor", "title": "Consolidation", "note": "Gates 1 and 2", "columns": 1, "card_width": 2.2, "groups": [
+      {"row": 2, "label": "Gate 2", "cards": [{"id": "V", "title": "Vendor validation and estimation", "kind": "app", "icon": "claims"}]},
+      {"row": 3, "label": "Gate 1", "cards": [{"id": "X", "title": "Consolidated discovery pack", "kind": "system", "icon": "folder"}]}
+    ]}
+  ],
+  "flows": [
+    {"from": "A", "to": "B", "step": 1},
+    {"from": "B", "to": "C", "step": 1},
+    {"from": "C", "to": "D", "step": 1},
+    {"from": "D", "to": "E", "step": 2},
+    {"from": "D", "to": "F", "step": 2},
+    {"from": "D", "to": "G", "step": 2},
+    {"from": "D", "to": "H", "step": 2},
+    {"from": "D", "to": "I", "step": 2},
+    {"from": "E", "to": "J", "step": 3},
+    {"from": "F", "to": "K", "step": 3},
+    {"from": "F", "to": "M", "step": 3},
+    {"from": "G", "to": "L", "step": 3},
+    {"from": "H", "to": "M", "step": 3},
+    {"from": "I", "to": "N", "step": 3},
+    {"from": "I", "to": "O", "step": 3},
+    {"from": "J", "to": "BA", "step": 4},
+    {"from": "K", "to": "TBA", "step": 4},
+    {"from": "L", "to": "TBA", "step": 4},
+    {"from": "M", "to": "SA", "step": 4},
+    {"from": "N", "to": "QA", "step": 4},
+    {"from": "O", "to": "PM", "step": 4},
+    {"from": "BA", "to": "X", "step": 5},
+    {"from": "TBA", "to": "X", "step": 5},
+    {"from": "SA", "to": "X", "step": 5},
+    {"from": "QA", "to": "X", "step": 5},
+    {"from": "PM", "to": "X", "step": 5},
+    {"from": "X", "to": "V", "step": 6},
+    {"from": "V", "to": "A", "step": 7, "via": "top", "style": "async", "label": "Validated estimate closes the loop"}
+  ],
+  "steps": [
+    {"n": 1, "text": "The final cost is made of cost components, built from the vendor WBS and its effort, timeline and dependencies."},
+    {"n": 2, "text": "Effort is driven by five scope areas agreed in discovery."},
+    {"n": 3, "text": "Each scope area traces to one or more client discovery inputs."},
+    {"n": 4, "text": "Each input has a named owning team: BA, Technical BA, Client SA, Test or Project."},
+    {"n": 5, "text": "The teams contribute to the consolidated discovery pack, released at Gate 1."},
+    {"n": 6, "text": "The vendor validates the pack and the architecture, then estimates (Gate 2)."},
+    {"n": 7, "text": "The validated estimate becomes the final SaaS vendor cost, closing the loop at Gate 3."}
+  ],
+  "note": "Primary governance artefact (reference2 section 4). Gates are defined in the SA Review Gates Checklist (doc 14, internal).",
+  "meta": {
+    "Diagram": "E4  |  Estimation governance",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/updated\nE2EBacktracking.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

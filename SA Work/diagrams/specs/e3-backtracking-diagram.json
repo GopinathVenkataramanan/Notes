@@ -1,0 +1,67 @@
+{
+  "title": "Backtracking Diagram",
+  "subtitle": "Diagram E3  |  Estimation governance  |  Claims SaaS replacement (example)  |  Work back from the cost to the evidence and its owner",
+  "header_right": ["Client Solution Architecture", "SaaS Replacement Discovery Pack"],
+  "page_name": "E3 Backtracking",
+  "zones": [
+    {"id": "cost", "kind": "vendor", "title": "Vendor cost estimate", "note": "start here", "columns": 1, "groups": [
+      {"row": 0, "rows": 5, "label": "Estimate", "cards": [
+        {"id": "COST", "subrow": 2, "title": "Vendor cost estimate", "sub": "Eight cost components", "kind": "report", "icon": "coins"}]}
+    ]},
+    {"id": "comp", "kind": "client", "title": "Cost components, grouped by evidence owner", "note": "client teams", "columns": 2, "card_width": 2.6, "groups": [
+      {"row": 0, "id": "g.ba", "label": "BA team: requirements, fit-gap", "cards": [
+        {"id": "LIC", "col": 0, "title": "Licensing and product", "sub": "User volumes, modules, environments", "kind": "app", "icon": "coins"},
+        {"id": "IMP", "col": 1, "title": "Implementation effort", "sub": "Requirements, processes, rules", "kind": "app", "icon": "gear"}]},
+      {"row": 1, "id": "g.tba", "label": "Technical BA: inventories, specs", "cards": [
+        {"id": "MIG", "col": 0, "title": "Migration", "sub": "Data inventory, volumes, mappings", "kind": "data", "icon": "db"},
+        {"id": "INT", "col": 1, "title": "Integration", "sub": "Catalogue, interface specifications", "kind": "integration", "icon": "nodes"}]},
+      {"row": 2, "id": "g.qa", "label": "Test team: test strategy", "cards": [
+        {"id": "TST", "col": 0, "span": 2, "title": "Testing", "sub": "Test strategy, scenarios, coverage", "kind": "system", "icon": "claims"}]},
+      {"row": 3, "id": "g.sa", "label": "Client Solution Architect: architecture pack", "cards": [
+        {"id": "SEC", "col": 0, "span": 2, "title": "Security and compliance", "sub": "NFRs, security controls, accreditation", "kind": "security", "icon": "shield"}]},
+      {"row": 4, "id": "g.pm", "label": "Project team: scope, RAID, plan", "cards": [
+        {"id": "PM", "col": 0, "title": "Project and delivery", "sub": "Plan, governance, resources", "kind": "ops", "icon": "people"},
+        {"id": "OPS", "col": 1, "title": "Deployment and support", "sub": "Cutover, training, hypercare", "kind": "ops", "icon": "flow"}]}
+    ]},
+    {"id": "est", "kind": "vendor", "title": "Consolidation and estimation", "note": "Gate 1 to Gate 3", "columns": 2, "card_width": 2.2, "groups": [
+      {"row": 1, "label": "Consolidate", "cards": [
+        {"id": "INPUTS", "col": 0, "title": "Consolidated discovery inputs", "sub": "Issued after Gate 1", "kind": "system", "icon": "folder"},
+        {"id": "VENDOR", "col": 1, "title": "Vendor estimation and validation", "sub": "Gate 2", "kind": "app", "icon": "claims"}]},
+      {"row": 2, "label": "Plan", "cards": [
+        {"id": "EFFORT", "col": 0, "title": "Resource loading and effort", "sub": "Person-days by role", "kind": "report", "icon": "people"},
+        {"id": "WBS", "col": 1, "title": "Work breakdown structure", "sub": "Work packages", "kind": "report", "icon": "flow"}]},
+      {"row": 3, "label": "Price", "cards": [
+        {"id": "SCHED", "col": 0, "title": "Timeline and dependencies", "sub": "Critical path", "kind": "report", "icon": "chart"},
+        {"id": "COMM", "col": 1, "title": "Final commercial proposal", "sub": "Gate 3", "kind": "report", "icon": "coins"}]}
+    ]}
+  ],
+  "flows": [
+    {"from": "COST", "to": "comp", "step": 1, "label": "Broken into"},
+    {"from": "g.ba", "to": "INPUTS", "step": 2},
+    {"from": "g.tba", "to": "INPUTS", "step": 2},
+    {"from": "g.qa", "to": "INPUTS", "step": 2},
+    {"from": "g.sa", "to": "INPUTS", "step": 2},
+    {"from": "g.pm", "to": "INPUTS", "step": 2},
+    {"from": "INPUTS", "to": "VENDOR", "step": 3},
+    {"from": "VENDOR", "to": "WBS", "step": 4},
+    {"from": "WBS", "to": "EFFORT", "step": 4},
+    {"from": "EFFORT", "to": "SCHED", "step": 4},
+    {"from": "SCHED", "to": "COMM", "step": 5}
+  ],
+  "steps": [
+    {"n": 1, "text": "Start from the vendor cost estimate and break it into eight cost components, each naming the evidence it needs."},
+    {"n": 2, "text": "Each client team owns the evidence for its components and contributes it to the consolidated inputs (Gate 1)."},
+    {"n": 3, "text": "The vendor validates the inputs and the architecture before estimating (Gate 2: architecture alignment)."},
+    {"n": 4, "text": "The vendor builds the work breakdown, then resource loading and effort, then the timeline and dependencies."},
+    {"n": 5, "text": "The timeline prices into the final commercial proposal, validated at Gate 3 (doc 14)."}
+  ],
+  "note": "Evidence ownership follows reference1: BA team, Technical BA, Test team, Client SA and Project team.",
+  "meta": {
+    "Diagram": "E3  |  Estimation governance",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/Backtracking\ndiagram.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "title": "Target SaaS Solution Context",
+  "subtitle": "Diagram 03  |  L1 system context  |  Claims SaaS replacement (example)  |  Client-level conceptual architecture for vendor validation",
+  "header_right": ["Client Solution Architecture", "SaaS Replacement Discovery Pack"],
+  "file": "Target SaaS Solution Context - Reference",
+  "page_name": "03 Target SaaS Context",
+  "source": "diagrams/mermaids/Target SaaS Solution Context.txt",
+  "zones": [
+    {"id": "users", "kind": "actors", "title": "Users and channels", "columns": 1, "groups": [
+      {"row": 0, "cards": [{"id": "U1", "title": "Internal users", "sub": "Claims officers, managers", "kind": "user", "icon": "person"}]},
+      {"row": 1, "cards": [{"id": "U2", "title": "Customers and partners", "sub": "Web portal, partner access", "kind": "user", "icon": "people"}]}
+    ]},
+    {"id": "client", "kind": "client", "title": "Client enterprise", "note": "client-owned and operated", "columns": 2, "groups": [
+      {"row": 0, "label": "Identity and access", "cards": [
+        {"id": "IAM", "col": 0, "span": 2, "title": "Microsoft Entra ID", "sub": "SSO, MFA, Conditional Access, SCIM provisioning", "ref": "SYS-004", "kind": "identity", "icon": "shield"}]},
+      {"row": 1, "label": "Integration", "cards": [
+        {"id": "INT", "col": 0, "title": "Integration platform", "sub": "iPaaS, e.g. Azure Logic Apps", "kind": "integration", "icon": "nodes"},
+        {"id": "APIM", "col": 1, "title": "Enterprise API gateway", "sub": "e.g. Azure API Management", "kind": "integration", "icon": "gateway"}]},
+      {"row": 2, "label": "Enterprise applications", "cards": [
+        {"id": "CRM", "col": 0, "title": "CRM", "sub": "Customer and party records", "ref": "SYS-002", "kind": "system", "icon": "crm"},
+        {"id": "FIN", "col": 1, "title": "Finance / ERP", "sub": "Payments, GL postings", "ref": "SYS-003", "kind": "system", "icon": "coins"}]},
+      {"row": 3, "label": "Data and analytics", "cards": [
+        {"id": "BI", "col": 0, "span": 2, "title": "Enterprise reporting", "sub": "Cross-system analytics, e.g. Power BI", "ref": "SYS-006", "kind": "report", "icon": "pie"}]}
+    ]},
+    {"id": "saas", "kind": "vendor", "title": "Vendor-hosted SaaS platform", "note": "vendor-managed (SYS-010)", "columns": 2, "card_width": 2.2, "groups": [
+      {"row": 0, "label": "Experience", "cards": [
+        {"id": "UI", "col": 0, "span": 2, "title": "SaaS user interface", "sub": "Web and portal, role-based access", "kind": "app", "icon": "window"}]},
+      {"row": 1, "label": "API and core services", "cards": [
+        {"id": "API", "col": 0, "title": "SaaS APIs and events", "sub": "REST APIs, webhooks, bulk import", "kind": "app", "icon": "api"},
+        {"id": "CLAIM", "col": 1, "title": "Claims management", "sub": "Core claims lifecycle", "kind": "app", "icon": "claims"}]},
+      {"row": 2, "label": "Business services", "cards": [
+        {"id": "WF", "col": 0, "title": "Workflow and rules", "sub": "Configurable rules engine", "kind": "app", "icon": "flow"},
+        {"id": "DOC", "col": 1, "title": "Document management", "sub": "Attachments, correspondence", "kind": "app", "icon": "doc"}]},
+      {"row": 3, "label": "Data and reporting", "cards": [
+        {"id": "REP", "col": 0, "title": "SaaS reporting", "sub": "Operational reports, extracts", "kind": "report", "icon": "chart"},
+        {"id": "DB", "col": 1, "title": "Vendor-managed data store", "sub": "Encrypted, residency per SAR-003", "kind": "data", "icon": "db"}]}
+    ]}
+  ],
+  "trust_boundaries": [
+    {"between": ["client", "saas"], "label": "Internet or private connectivity", "note": "TLS 1.2+, IP allowlisting"}
+  ],
+  "flows": [
+    {"from": "U1", "to": "IAM", "step": 1},
+    {"from": "IAM", "to": "UI", "step": 2, "label": "SAML 2.0 / OIDC tokens\nSCIM provisioning"},
+    {"from": "users", "to": "UI", "step": 3, "label": "HTTPS (TLS 1.2+), browser and portal"},
+    {"from": "UI", "to": "CLAIM", "step": 4},
+    {"from": "CLAIM", "to": "WF", "step": 4},
+    {"from": "CLAIM", "to": "DOC", "step": 4},
+    {"from": "CLAIM", "to": "REP", "step": 4},
+    {"from": "CLAIM", "to": "DB", "step": 4},
+    {"from": "API", "to": "CLAIM", "step": 4},
+    {"from": "APIM", "to": "API", "step": 5, "label": "REST API calls (OAuth 2.0)"},
+    {"from": "API", "to": "APIM", "step": 5, "style": "async", "label": "Webhooks and events"},
+    {"from": "INT", "to": "APIM", "step": 6},
+    {"from": "APIM", "to": "INT", "step": 6, "style": "async"},
+    {"from": "INT", "to": "CRM", "step": 7},
+    {"from": "INT", "to": "FIN", "step": 7},
+    {"from": "REP", "to": "BI", "step": 8, "style": "async", "label": "Scheduled data feed"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Internal users sign in with Microsoft Entra ID. MFA and Conditional Access apply before any SaaS access."},
+    {"n": 2, "text": "Entra ID federates to the SaaS platform (SAML 2.0 or OpenID Connect). SCIM provisions users and role assignments."},
+    {"n": 3, "text": "Internal users, customers and partners use the SaaS user interface over HTTPS (TLS 1.2 or later)."},
+    {"n": 4, "text": "Claims management runs the claim lifecycle and calls workflow and rules, documents, reporting and the data store."},
+    {"n": 5, "text": "The API gateway calls SaaS REST APIs; the SaaS returns webhooks and events. No direct database access (EAS-I05)."},
+    {"n": 6, "text": "The integration platform calls the SaaS only through the API gateway and receives forwarded events."},
+    {"n": 7, "text": "The integration platform synchronises claims data with CRM and Finance / ERP. No point-to-point links (EAS-P03)."},
+    {"n": 8, "text": "SaaS reporting delivers a scheduled data feed to enterprise reporting for cross-system analytics."}
+  ],
+  "note": "Client-level conceptual view for vendor validation. Azure service names are examples of client platforms. Element IDs follow the Architecture Element Register (doc 13).",
+  "ref_legend": "Element ID (doc 13)",
+  "meta": {
+    "Diagram": "03  |  L1 system context",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/Target SaaS\nSolution Context.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

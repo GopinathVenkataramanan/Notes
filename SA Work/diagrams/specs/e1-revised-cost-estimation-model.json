@@ -1,0 +1,228 @@
+{
+  "title": "Revised Cost Estimation Model",
+  "subtitle": "Diagram E1  |  Estimation governance  |  Claims SaaS replacement (example)  |  What drives each part of the SaaS vendor cost",
+  "header_right": [
+    "Client Solution Architecture",
+    "SaaS Replacement Discovery Pack"
+  ],
+  "page_name": "E1 Cost Estimation Model",
+  "zones": [
+    {
+      "id": "est",
+      "kind": "vendor",
+      "title": "Vendor estimate",
+      "note": "output",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 0,
+          "rows": 4,
+          "label": "Total cost",
+          "cards": [
+            {
+              "id": "A",
+              "rowspan": 2,
+              "title": "SaaS replacement vendor cost estimate",
+              "sub": "Subscription, implementation and run costs",
+              "kind": "report",
+              "icon": "coins",
+              "subrow": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comp",
+      "kind": "neutral",
+      "title": "Cost components and their drivers",
+      "note": "each costed separately",
+      "columns": 2,
+      "card_width": 2.9,
+      "groups": [
+        {
+          "row": 0,
+          "label": "Product",
+          "cards": [
+            {
+              "id": "B",
+              "col": 0,
+              "title": "Subscription and licensing",
+              "sub": "Users, modules, environments, consumption",
+              "kind": "app",
+              "icon": "coins"
+            },
+            {
+              "id": "C",
+              "col": 1,
+              "title": "Configuration and extensions",
+              "sub": "Fit-gap, workflows, rules, forms, reports",
+              "kind": "app",
+              "icon": "gear"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "label": "Technical",
+          "cards": [
+            {
+              "id": "D",
+              "col": 0,
+              "title": "Integration implementation",
+              "sub": "APIs, middleware, events, external systems",
+              "kind": "integration",
+              "icon": "nodes"
+            },
+            {
+              "id": "E",
+              "col": 1,
+              "title": "Data migration",
+              "sub": "Legacy data, cleansing, mapping, history",
+              "kind": "data",
+              "icon": "db"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "label": "Assurance",
+          "cards": [
+            {
+              "id": "F",
+              "col": 0,
+              "title": "Security and compliance",
+              "sub": "IAM, privacy, residency, accreditation, audit",
+              "kind": "security",
+              "icon": "shield"
+            },
+            {
+              "id": "G",
+              "col": 1,
+              "title": "Testing and quality",
+              "sub": "SIT, UAT, regression, performance, security",
+              "kind": "system",
+              "icon": "claims"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "label": "Delivery",
+          "cards": [
+            {
+              "id": "H",
+              "col": 0,
+              "title": "Deployment and transition",
+              "sub": "Cutover, training, legacy decommissioning",
+              "kind": "ops",
+              "icon": "flow"
+            },
+            {
+              "id": "I",
+              "col": 1,
+              "title": "Project and change management",
+              "sub": "Governance, resources, adoption",
+              "kind": "ops",
+              "icon": "people"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evid",
+      "kind": "client",
+      "title": "Discovery",
+      "note": "client-provided",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 0,
+          "rows": 4,
+          "label": "Evidence",
+          "cards": [
+            {
+              "id": "Z",
+              "rowspan": 2,
+              "title": "Discovery evidence and validated assumptions",
+              "sub": "Consolidated discovery pack, Gate 1",
+              "kind": "system",
+              "icon": "folder",
+              "subrow": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "kind": "vendor",
+      "title": "Vendor proposal",
+      "note": "Gate 3",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 0,
+          "rows": 4,
+          "label": "Outputs (doc 12)",
+          "cards": [
+            {
+              "id": "X",
+              "rowspan": 2,
+              "title": "WBS, resource plan, timeline and commercial proposal",
+              "sub": "Eight mandatory outputs",
+              "kind": "report",
+              "icon": "chart",
+              "subrow": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "from": "A",
+      "to": "comp",
+      "step": 1,
+      "label": "Decomposed into"
+    },
+    {
+      "from": "comp",
+      "to": "Z",
+      "step": 2,
+      "via": null,
+      "label": "Drivers evidenced by"
+    },
+    {
+      "from": "Z",
+      "to": "X",
+      "step": 3,
+      "label": "Feeds"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "The vendor estimate is broken into eight cost components. A single fixed price is a red flag (doc 14 section 5)."
+    },
+    {
+      "n": 2,
+      "text": "Each component lists its cost drivers. Every driver must be supported by discovery evidence or a validated assumption."
+    },
+    {
+      "n": 3,
+      "text": "The evidence feeds the vendor WBS, resource plan, timeline and commercial proposal, each with a confidence level."
+    }
+  ],
+  "note": "Confidence levels: Confirmed (evidence), Provisional (assumption) or Unestimated (needs investigation or proof of concept).",
+  "meta": {
+    "Diagram": "E1  |  Estimation governance",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/Revised cost\nestimation model.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

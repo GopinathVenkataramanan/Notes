@@ -1,0 +1,66 @@
+{
+  "title": "SaaS Shared Responsibility Architecture",
+  "subtitle": "Diagram 09  |  Conceptual service boundaries  |  Claims SaaS replacement (example)  |  Who operates what, and where hand-offs happen",
+  "header_right": ["Client Solution Architecture", "SaaS Replacement Discovery Pack"],
+  "page_name": "09 Shared Responsibility",
+  "steps_title": "Hand-offs",
+  "zones": [
+    {"id": "vendor", "kind": "vendor", "title": "SaaS provider responsibilities", "note": "vendor-operated", "columns": 2, "card_width": 2.15, "groups": [
+      {"row": 0, "label": "Platform", "cards": [
+        {"id": "INFRA", "col": 0, "title": "Cloud infrastructure", "sub": "Hosting, network, capacity", "kind": "app", "icon": "server"},
+        {"id": "PSEC", "col": 1, "title": "Platform security", "sub": "Controls, vulnerability mgmt", "kind": "security", "icon": "shield"}]},
+      {"row": 1, "label": "Service", "cards": [
+        {"id": "BDR", "col": 0, "title": "Platform backup and DR", "sub": "Tested annually (OPS-040)", "kind": "ops", "icon": "db"},
+        {"id": "AVAIL", "col": 1, "title": "Platform availability", "sub": "SLA, status page (OPS-010)", "kind": "ops", "icon": "globe"}]},
+      {"row": 2, "label": "Product", "cards": [
+        {"id": "MAINT", "col": 0, "title": "SaaS application maintenance", "sub": "Defects, support", "kind": "app", "icon": "gear"},
+        {"id": "PATCH", "col": 1, "title": "Product patching and upgrades", "sub": "Release cadence (SAR-050)", "kind": "app", "icon": "api"}]}
+    ]},
+    {"id": "shared", "kind": "shared", "title": "Shared responsibilities", "note": "joint process, named owners", "columns": 2, "card_width": 2.15, "groups": [
+      {"row": 0, "label": "Security", "cards": [
+        {"id": "SMON", "col": 0, "title": "Security monitoring", "sub": "Logs to client SIEM", "kind": "security", "icon": "chart"},
+        {"id": "IAM", "col": 1, "title": "Identity and access", "sub": "Federation and roles", "kind": "identity", "icon": "shield"}]},
+      {"row": 1, "label": "Operations", "cards": [
+        {"id": "INC", "col": 0, "title": "Incident management", "sub": "Priorities, escalation (OPS-002)", "kind": "ops", "icon": "mail"},
+        {"id": "INTM", "col": 1, "title": "Integration management", "sub": "Monitoring, error handling", "kind": "integration", "icon": "nodes"}]},
+      {"row": 2, "label": "Change", "cards": [
+        {"id": "REL", "col": 0, "title": "Release coordination", "sub": "Notes 4 weeks ahead (OPS-020)", "kind": "ops", "icon": "flow"}]}
+    ]},
+    {"id": "client", "kind": "client", "title": "Client responsibilities", "note": "client-owned", "columns": 2, "card_width": 2.15, "groups": [
+      {"row": 0, "label": "Access and data", "cards": [
+        {"id": "UAG", "col": 0, "title": "User access governance", "sub": "Recertification (SEC-015)", "kind": "identity", "icon": "people"},
+        {"id": "DATA", "col": 1, "title": "Business data ownership", "sub": "Client owns all data (SAR-060)", "kind": "data", "icon": "db"}]},
+      {"row": 1, "label": "Integration and process", "cards": [
+        {"id": "EIO", "col": 0, "title": "Enterprise integration ownership", "sub": "Gateway, iPaaS, broker", "kind": "integration", "icon": "gateway"},
+        {"id": "BPM", "col": 1, "title": "Business process management", "sub": "Process owners", "kind": "system", "icon": "flow"}]},
+      {"row": 2, "label": "Assurance", "cards": [
+        {"id": "UAT", "col": 0, "title": "UAT and acceptance", "sub": "Business sign-off", "kind": "system", "icon": "claims"},
+        {"id": "CFG", "col": 1, "title": "Business configuration approval", "sub": "Design authority", "kind": "system", "icon": "claims"}]}
+    ]}
+  ],
+  "flows": [
+    {"from": "PSEC", "to": "SMON", "step": 1, "style": "async", "label": "Security logs"},
+    {"from": "IAM", "to": "UAG", "step": 2},
+    {"from": "AVAIL", "to": "INC", "step": 3, "style": "async", "label": "Service alerts"},
+    {"from": "INTM", "to": "EIO", "step": 4},
+    {"from": "PATCH", "to": "REL", "step": 5, "style": "async", "label": "Release notes"},
+    {"from": "REL", "to": "UAT", "step": 6, "label": "Regression in preview"}
+  ],
+  "steps": [
+    {"n": 1, "text": "The vendor secures the platform and forwards security logs; the client SIEM monitors them (SEC-041)."},
+    {"n": 2, "text": "Identity is configured jointly, but the client governs who has access and recertifies it (SEC-015)."},
+    {"n": 3, "text": "Platform alerts open shared incidents, managed to agreed priorities and escalation paths (OPS-002, OPS-006)."},
+    {"n": 4, "text": "Integration issues are triaged jointly; the client owns the gateway, iPaaS and broker (EAS-002 to 004)."},
+    {"n": 5, "text": "The vendor issues release notes at least 4 weeks before production (OPS-020) for joint release coordination."},
+    {"n": 6, "text": "The client regression-tests each release in the preview window before production (SAR-042)."}
+  ],
+  "note": "Confirm every allocation against the vendor contract and operating model. Gate 2 item 2.10: no unowned activities.",
+  "meta": {
+    "Diagram": "09  |  Conceptual",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/SaaS Shared\nResponsibility Architecture.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

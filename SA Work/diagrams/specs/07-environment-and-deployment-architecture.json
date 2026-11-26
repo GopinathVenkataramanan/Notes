@@ -1,0 +1,284 @@
+{
+  "title": "Environment and Deployment Architecture",
+  "subtitle": "Diagram 07  |  L2 environment topology  |  Claims SaaS replacement (example)  |  Environment mapping, promotion and release control",
+  "header_right": [
+    "Client Solution Architecture",
+    "SaaS Replacement Discovery Pack"
+  ],
+  "page_name": "07 Environments",
+  "zones": [
+    {
+      "id": "rel",
+      "kind": "client",
+      "title": "Release management",
+      "note": "client-managed",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 1,
+          "label": "Pipeline",
+          "cards": [
+            {
+              "id": "CICD",
+              "title": "Release / deployment pipeline",
+              "sub": "Integration code and SaaS config",
+              "kind": "ops",
+              "icon": "gear"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "label": "Change control",
+          "cards": [
+            {
+              "id": "CAB",
+              "title": "Change and release approval",
+              "sub": "Enterprise ITSM (EAS-008)",
+              "kind": "ops",
+              "icon": "claims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client",
+      "kind": "client",
+      "title": "Client integration environments",
+      "note": "client-managed",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 0,
+          "label": "ENV-001",
+          "cards": [
+            {
+              "id": "DEVI",
+              "title": "DEV integration",
+              "sub": "Synthetic data",
+              "kind": "integration",
+              "icon": "nodes"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "label": "ENV-002",
+          "cards": [
+            {
+              "id": "SITI",
+              "title": "SIT integration",
+              "sub": "Masked data",
+              "kind": "integration",
+              "icon": "nodes"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "label": "ENV-003",
+          "cards": [
+            {
+              "id": "UATI",
+              "title": "UAT integration",
+              "sub": "Masked, production-like",
+              "kind": "integration",
+              "icon": "nodes"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "label": "ENV-004",
+          "cards": [
+            {
+              "id": "PRODI",
+              "title": "PROD integration",
+              "sub": "Production data",
+              "kind": "integration",
+              "icon": "nodes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saas",
+      "kind": "vendor",
+      "title": "SaaS environments",
+      "note": "vendor-managed (SAR-040)",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 0,
+          "label": "ENV-001",
+          "cards": [
+            {
+              "id": "DEV",
+              "title": "Development / configuration",
+              "sub": "Build and configure",
+              "kind": "app",
+              "icon": "window"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "label": "ENV-002",
+          "cards": [
+            {
+              "id": "SIT",
+              "title": "SIT environment",
+              "sub": "System integration test",
+              "kind": "app",
+              "icon": "window"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "label": "ENV-003",
+          "cards": [
+            {
+              "id": "UAT",
+              "title": "UAT environment",
+              "sub": "Acceptance, migration rehearsal",
+              "kind": "app",
+              "icon": "window"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "label": "ENV-004",
+          "cards": [
+            {
+              "id": "PROD",
+              "title": "Production environment",
+              "sub": "Live service, 99.9% (NFR-002)",
+              "kind": "app",
+              "icon": "window"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "trust_boundaries": [
+    {
+      "between": [
+        "client",
+        "saas"
+      ],
+      "label": "Internet or private link",
+      "note": "Endpoints per environment"
+    }
+  ],
+  "flows": [
+    {
+      "from": "DEVI",
+      "to": "DEV",
+      "step": 1,
+      "label": "API calls"
+    },
+    {
+      "from": "DEV",
+      "to": "DEVI",
+      "step": 1,
+      "style": "async",
+      "label": "Events"
+    },
+    {
+      "from": "SITI",
+      "to": "SIT",
+      "step": 1
+    },
+    {
+      "from": "SIT",
+      "to": "SITI",
+      "step": 1,
+      "style": "async"
+    },
+    {
+      "from": "UATI",
+      "to": "UAT",
+      "step": 1
+    },
+    {
+      "from": "UAT",
+      "to": "UATI",
+      "step": 1,
+      "style": "async"
+    },
+    {
+      "from": "PRODI",
+      "to": "PROD",
+      "step": 1
+    },
+    {
+      "from": "PROD",
+      "to": "PRODI",
+      "step": 1,
+      "style": "async"
+    },
+    {
+      "from": "CICD",
+      "to": "client",
+      "step": 2,
+      "via": null,
+      "label": "Deploy integrations"
+    },
+    {
+      "from": "CICD",
+      "to": "saas",
+      "step": 3,
+      "via": "top",
+      "label": "Promote configuration (SAR-023)"
+    },
+    {
+      "from": "CAB",
+      "to": "CICD",
+      "step": 4
+    },
+    {
+      "from": "PROD",
+      "to": "UAT",
+      "step": 5,
+      "style": "async",
+      "label": "Masked refresh"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Each SaaS environment pairs with one client integration environment, with its own endpoints and credentials (SAR-043, NET-011)."
+    },
+    {
+      "n": 2,
+      "text": "The pipeline deploys integration components to the client environments in order DEV, SIT, UAT, PROD."
+    },
+    {
+      "n": 3,
+      "text": "SaaS configuration is exported, version-controlled and promoted by the pipeline, not re-keyed (SAR-023)."
+    },
+    {
+      "n": 4,
+      "text": "Production releases need an approved change in the enterprise ITSM tool, with an audit trail (OPS-023)."
+    },
+    {
+      "n": 5,
+      "text": "Non-production environments are refreshed from production on request with sensitive data masked (SAR-041, SEC-033)."
+    }
+  ],
+  "note": "Vendor releases reach non-production first for a preview window (SAR-042). Additional environments are a licensing cost (SAR-040).",
+  "ref_legend": "Element ID (doc 13)",
+  "meta": {
+    "Diagram": "07  |  L2 environment topology",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/Environment and\nDeployment Architecture.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

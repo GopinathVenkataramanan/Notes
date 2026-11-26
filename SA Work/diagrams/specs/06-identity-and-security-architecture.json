@@ -1,0 +1,71 @@
+{
+  "title": "Identity and Security Architecture",
+  "subtitle": "Diagram 06  |  L2 logical security  |  Claims SaaS replacement (example)  |  Authentication, authorisation, audit and trust boundaries",
+  "header_right": ["Client Solution Architecture", "SaaS Replacement Discovery Pack"],
+  "page_name": "06 Identity and Security",
+  "zones": [
+    {"id": "users", "kind": "actors", "title": "Identities", "columns": 1, "groups": [
+      {"row": 0, "cards": [{"id": "U", "title": "Business users", "sub": "Workforce identities", "kind": "user", "icon": "people"}]},
+      {"row": 1, "cards": [{"id": "ADM", "title": "SaaS administrators", "sub": "Privileged roles", "kind": "user", "icon": "person"}]},
+      {"row": 2, "cards": [{"id": "SVC", "title": "Integration service accounts", "sub": "One scoped identity per interface", "kind": "integration", "icon": "gear"}]}
+    ]},
+    {"id": "client", "kind": "client", "title": "Client security boundary", "note": "client-owned controls", "columns": 2, "groups": [
+      {"row": 0, "label": "Authentication", "cards": [
+        {"id": "IDP", "col": 0, "title": "Microsoft Entra ID", "sub": "SSO, SCIM provisioning", "ref": "SYS-004", "kind": "identity", "icon": "shield"},
+        {"id": "MFA", "col": 1, "title": "MFA / Conditional Access", "sub": "Enforced by the IdP (SEC-002)", "kind": "identity", "icon": "lock"}]},
+      {"row": 1, "label": "Privileged access", "cards": [
+        {"id": "PAM", "col": 1, "title": "Privileged access management", "sub": "Just-in-time, approved (SEC-013)", "kind": "security", "icon": "lock"}]},
+      {"row": 2, "label": "API access", "cards": [
+        {"id": "APIM", "col": 1, "title": "Enterprise API gateway", "sub": "Token validation, rate limits", "ref": "SYS-007", "kind": "integration", "icon": "gateway"}]},
+      {"row": 3, "label": "Security monitoring", "cards": [
+        {"id": "SIEM", "col": 1, "title": "Enterprise SIEM", "sub": "Alerting (EAS-007)", "kind": "security", "icon": "chart"}]}
+    ]},
+    {"id": "saas", "kind": "vendor", "title": "SaaS provider security boundary", "note": "vendor-operated (SYS-010)", "columns": 2, "groups": [
+      {"row": 0, "label": "Federation and roles", "cards": [
+        {"id": "FED", "col": 0, "title": "SAML / OIDC federation", "sub": "No local accounts (SEC-003)", "kind": "identity", "icon": "shield"},
+        {"id": "RBAC", "col": 1, "title": "Role-based access control", "sub": "Roles from IdP groups (SEC-010)", "kind": "security", "icon": "people"}]},
+      {"row": 1, "label": "Data protection", "cards": [
+        {"id": "ENC", "col": 1, "title": "Encryption and key management", "sub": "TLS 1.2+, AES-256 (SEC-030/031)", "kind": "security", "icon": "lock"}]},
+      {"row": 2, "label": "API security", "cards": [
+        {"id": "APIAUTH", "col": 0, "title": "API authorisation", "sub": "OAuth 2.0 / mTLS (SEC-020)", "kind": "security", "icon": "api"}]},
+      {"row": 3, "label": "Audit", "cards": [
+        {"id": "AUDIT", "col": 0, "title": "Audit logging", "sub": "Tamper-evident, 7 years (SEC-042)", "kind": "security", "icon": "doc"}]}
+    ]}
+  ],
+  "trust_boundaries": [
+    {"between": ["client", "saas"], "label": "Internet or private connectivity", "note": "TLS 1.2+, IP allowlisting (NET-002)"}
+  ],
+  "flows": [
+    {"from": "U", "to": "IDP", "step": 1},
+    {"from": "IDP", "to": "MFA", "step": 2},
+    {"from": "MFA", "to": "FED", "step": 3, "label": "SAML 2.0 / OIDC tokens, SCIM"},
+    {"from": "FED", "to": "RBAC", "step": 4},
+    {"from": "ADM", "to": "PAM", "step": 5},
+    {"from": "PAM", "to": "IDP", "step": 5, "label": "Time-bound role"},
+    {"from": "SVC", "to": "APIM", "step": 6},
+    {"from": "APIM", "to": "APIAUTH", "step": 6, "label": "OAuth 2.0 client credentials"},
+    {"from": "APIAUTH", "to": "RBAC", "step": 6},
+    {"from": "RBAC", "to": "AUDIT", "step": 7},
+    {"from": "AUDIT", "to": "SIEM", "step": 8, "style": "async", "label": "Security logs < 15 min"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Business users sign in through Microsoft Entra ID, the single enterprise identity (EAS-P06, SEC-001)."},
+    {"n": 2, "text": "Entra ID enforces MFA and Conditional Access. The SaaS honours the IdP session and step-up (SEC-002)."},
+    {"n": 3, "text": "Entra ID federates to the SaaS over SAML 2.0 or OIDC. SCIM provisions and removes users within 1 hour (SEC-005)."},
+    {"n": 4, "text": "The SaaS maps IdP groups to least-privilege roles, with segregation of duties (SEC-010, SEC-012)."},
+    {"n": 5, "text": "Administrators request just-in-time elevation through PAM, which grants a time-bound Entra role (SEC-013)."},
+    {"n": 6, "text": "Service accounts call SaaS APIs through the API gateway with OAuth 2.0 client credentials or mTLS (SEC-020, EAS-002)."},
+    {"n": 7, "text": "Every user, admin and API action is recorded in a tamper-evident audit trail (SEC-040, SEC-042)."},
+    {"n": 8, "text": "Security logs are forwarded to the enterprise SIEM within 15 minutes (SEC-041, NFR-051)."}
+  ],
+  "note": "Data is classified IN-CONFIDENCE (example). Encryption applies to databases, files, backups and logs; customer-managed keys per SEC-032.",
+  "ref_legend": "Element ID (doc 13)",
+  "meta": {
+    "Diagram": "06  |  L2 logical security",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/Identity and\nSecurity Architecture.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

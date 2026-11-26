@@ -1,0 +1,357 @@
+{
+  "title": "Cost Estimation Traceability",
+  "subtitle": "Diagram E2  |  Estimation governance  |  Claims SaaS replacement (example)  |  Every cost line traces back to a discovery input",
+  "header_right": [
+    "Client Solution Architecture",
+    "SaaS Replacement Discovery Pack"
+  ],
+  "page_name": "E2 Cost Traceability",
+  "zones": [
+    {
+      "id": "cost",
+      "kind": "vendor",
+      "title": "Vendor estimate",
+      "note": "vendor-produced",
+      "columns": 2,
+      "card_width": 2.15,
+      "groups": [
+        {
+          "row": 0,
+          "rows": 6,
+          "label": "Estimate build-up",
+          "cards": [
+            {
+              "id": "A",
+              "col": 0,
+              "rowspan": 4,
+              "title": "Final vendor cost estimate",
+              "sub": "Commercial proposal",
+              "kind": "report",
+              "icon": "coins",
+              "subrow": 1
+            },
+            {
+              "id": "B",
+              "col": 1,
+              "subrow": 1,
+              "title": "Resource plan and effort",
+              "sub": "Person-days by role",
+              "kind": "report",
+              "icon": "people"
+            },
+            {
+              "id": "C",
+              "col": 1,
+              "subrow": 4,
+              "title": "Timeline and milestones",
+              "sub": "Critical path",
+              "kind": "report",
+              "icon": "chart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp",
+      "kind": "vendor",
+      "title": "Work breakdown",
+      "note": "vendor WBS",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 0,
+          "rows": 6,
+          "label": "WBS",
+          "cards": [
+            {
+              "id": "D",
+              "rowspan": 6,
+              "title": "Work packages and activities",
+              "sub": "Each line traces to an ID (Gate 3 item 3.4)",
+              "kind": "app",
+              "icon": "flow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "kind": "shared",
+      "title": "Scope areas",
+      "note": "agreed in discovery",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 0,
+          "cards": [
+            {
+              "id": "E",
+              "title": "Functional scope",
+              "sub": "Fit-gap classification",
+              "kind": "app",
+              "icon": "claims"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "cards": [
+            {
+              "id": "F",
+              "title": "Technical scope",
+              "sub": "Integrations and platform",
+              "kind": "integration",
+              "icon": "nodes"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cards": [
+            {
+              "id": "G",
+              "title": "Data migration scope",
+              "sub": "Objects and volumes",
+              "kind": "data",
+              "icon": "db"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "cards": [
+            {
+              "id": "H",
+              "title": "Testing and quality scope",
+              "sub": "Test phases and coverage",
+              "kind": "system",
+              "icon": "claims"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "cards": [
+            {
+              "id": "I",
+              "title": "Security and compliance scope",
+              "sub": "Controls and accreditation",
+              "kind": "security",
+              "icon": "shield"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cards": [
+            {
+              "id": "J",
+              "title": "Deployment and transition scope",
+              "sub": "Cutover and retirement",
+              "kind": "ops",
+              "icon": "flow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inputs",
+      "kind": "client",
+      "title": "Discovery inputs",
+      "note": "client-provided",
+      "columns": 1,
+      "card_width": 2.5,
+      "groups": [
+        {
+          "row": 0,
+          "cards": [
+            {
+              "id": "K",
+              "title": "Business requirements and processes",
+              "sub": "BA team",
+              "kind": "system",
+              "icon": "doc"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "cards": [
+            {
+              "id": "L",
+              "title": "Application and integration landscape",
+              "sub": "Technical BA",
+              "kind": "system",
+              "icon": "doc"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cards": [
+            {
+              "id": "M",
+              "title": "Data inventory and data quality",
+              "sub": "Technical BA",
+              "kind": "system",
+              "icon": "doc"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "cards": [
+            {
+              "id": "O",
+              "title": "Test strategy and acceptance criteria",
+              "sub": "Test team",
+              "kind": "system",
+              "icon": "doc"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "cards": [
+            {
+              "id": "N",
+              "title": "NFRs and architecture requirements",
+              "sub": "Client SA (docs 02 to 08)",
+              "kind": "system",
+              "icon": "doc"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cards": [
+            {
+              "id": "P",
+              "title": "Project constraints and dependencies",
+              "sub": "Project team",
+              "kind": "system",
+              "icon": "doc"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "from": "A",
+      "to": "B",
+      "step": 1
+    },
+    {
+      "from": "A",
+      "to": "C",
+      "step": 1
+    },
+    {
+      "from": "B",
+      "to": "D",
+      "step": 2
+    },
+    {
+      "from": "C",
+      "to": "D",
+      "step": 2
+    },
+    {
+      "from": "D",
+      "to": "E",
+      "step": 3
+    },
+    {
+      "from": "D",
+      "to": "F",
+      "step": 3
+    },
+    {
+      "from": "D",
+      "to": "G",
+      "step": 3
+    },
+    {
+      "from": "D",
+      "to": "H",
+      "step": 3
+    },
+    {
+      "from": "D",
+      "to": "I",
+      "step": 3
+    },
+    {
+      "from": "D",
+      "to": "J",
+      "step": 3
+    },
+    {
+      "from": "E",
+      "to": "K",
+      "step": 4
+    },
+    {
+      "from": "F",
+      "to": "L",
+      "step": 4
+    },
+    {
+      "from": "F",
+      "to": "N",
+      "step": 4
+    },
+    {
+      "from": "G",
+      "to": "M",
+      "step": 4
+    },
+    {
+      "from": "H",
+      "to": "O",
+      "step": 4
+    },
+    {
+      "from": "I",
+      "to": "N",
+      "step": 4
+    },
+    {
+      "from": "J",
+      "to": "P",
+      "step": 4
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "The final cost is built from the resource plan and the timeline. Neither may be a lump sum."
+    },
+    {
+      "n": 2,
+      "text": "Both derive from the work breakdown: work packages and activities, each with its own estimate line."
+    },
+    {
+      "n": 3,
+      "text": "Every work package belongs to one agreed scope area. Integration and migration are estimated per INT-ID and object."
+    },
+    {
+      "n": 4,
+      "text": "Every scope area traces to client discovery inputs. A line with no input is unestimated or an assumption (Gate 3)."
+    }
+  ],
+  "note": "Read left to right as decomposition and right to left as evidence: no significant effort without a scope item, input and assumption.",
+  "meta": {
+    "Diagram": "E2  |  Estimation governance",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/costEstimation\nTraceablityDiagram.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

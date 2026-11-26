@@ -1,0 +1,371 @@
+{
+  "title": "Target SaaS Integration Architecture",
+  "subtitle": "Diagram 04  |  L2 logical integration  |  Claims SaaS replacement (example)  |  Basis for estimating each interface separately",
+  "header_right": [
+    "Client Solution Architecture",
+    "SaaS Replacement Discovery Pack"
+  ],
+  "page_name": "04 Target Integration",
+  "zones": [
+    {
+      "id": "saas",
+      "kind": "vendor",
+      "title": "SaaS platform",
+      "note": "vendor-managed (SYS-010)",
+      "columns": 2,
+      "card_width": 2.15,
+      "groups": [
+        {
+          "row": 0,
+          "label": "Events",
+          "cards": [
+            {
+              "id": "HOOK",
+              "col": 1,
+              "title": "Webhooks and events",
+              "sub": "Signed, retry and replay (SAR-032)",
+              "kind": "app",
+              "icon": "queue"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "label": "Core and APIs",
+          "cards": [
+            {
+              "id": "APP",
+              "col": 0,
+              "title": "Claims SaaS",
+              "sub": "Business objects",
+              "ref": "SYS-010",
+              "kind": "app",
+              "icon": "claims"
+            },
+            {
+              "id": "API",
+              "col": 1,
+              "title": "SaaS REST APIs",
+              "sub": "OpenAPI 3.x (SAR-030)",
+              "kind": "app",
+              "icon": "api"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "label": "Bulk data",
+          "cards": [
+            {
+              "id": "BULK",
+              "col": 1,
+              "title": "Bulk export / delta API",
+              "sub": "SAR-033, SAR-035",
+              "kind": "app",
+              "icon": "db"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client",
+      "kind": "client",
+      "title": "Client integration boundary",
+      "note": "EAS-002 / 003 / 004 / 005",
+      "columns": 2,
+      "groups": [
+        {
+          "row": 0,
+          "label": "Messaging",
+          "cards": [
+            {
+              "id": "MB",
+              "col": 0,
+              "title": "Message broker",
+              "sub": "At-least-once, idempotent",
+              "ref": "SYS-009",
+              "kind": "integration",
+              "icon": "queue"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "label": "APIs and orchestration",
+          "cards": [
+            {
+              "id": "APIM",
+              "col": 0,
+              "title": "Enterprise API gateway",
+              "sub": "e.g. Azure API Management",
+              "ref": "SYS-007",
+              "kind": "integration",
+              "icon": "gateway"
+            },
+            {
+              "id": "IPAAS",
+              "col": 1,
+              "title": "Integration platform",
+              "sub": "iPaaS, e.g. Azure Logic Apps",
+              "ref": "SYS-008",
+              "kind": "integration",
+              "icon": "nodes"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "label": "Files",
+          "cards": [
+            {
+              "id": "SFTP",
+              "col": 0,
+              "title": "Secure file transfer",
+              "sub": "SFTP, PGP for sensitive files",
+              "ref": "SYS-011",
+              "kind": "integration",
+              "icon": "folder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ent",
+      "kind": "client",
+      "title": "Enterprise systems",
+      "note": "client-owned",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 0,
+          "label": "Finance",
+          "cards": [
+            {
+              "id": "ERP",
+              "title": "Finance / ERP",
+              "sub": "Payments, GL (INT-103)",
+              "ref": "SYS-003",
+              "kind": "system",
+              "icon": "coins"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "label": "Customer",
+          "cards": [
+            {
+              "id": "CRM",
+              "title": "CRM",
+              "sub": "Customer lookup (INT-102)",
+              "ref": "SYS-002",
+              "kind": "system",
+              "icon": "crm"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "label": "Records",
+          "cards": [
+            {
+              "id": "DOCS",
+              "title": "Document services",
+              "sub": "Records filing (INT-105)",
+              "ref": "SYS-012",
+              "kind": "system",
+              "icon": "doc"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "label": "Analytics",
+          "cards": [
+            {
+              "id": "EDP",
+              "title": "Enterprise data platform",
+              "sub": "Analytics feed (INT-104)",
+              "ref": "SYS-013",
+              "kind": "report",
+              "icon": "pie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ext",
+      "kind": "external",
+      "title": "External parties",
+      "note": "third party",
+      "columns": 1,
+      "groups": [
+        {
+          "row": 4,
+          "label": "Government",
+          "cards": [
+            {
+              "id": "GOV",
+              "title": "External government services",
+              "sub": "Verification (INT-106)",
+              "ref": "SYS-014",
+              "kind": "external",
+              "icon": "globe"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "trust_boundaries": [
+    {
+      "between": [
+        "saas",
+        "client"
+      ],
+      "label": "Internet or private connectivity",
+      "note": "TLS 1.2+, IP allowlisting (NET-002)"
+    },
+    {
+      "between": [
+        "ent",
+        "ext"
+      ],
+      "label": "Internet",
+      "note": "Third-party network"
+    }
+  ],
+  "flows": [
+    {
+      "from": "APP",
+      "to": "API",
+      "step": 1,
+      "callout": false
+    },
+    {
+      "from": "APP",
+      "to": "HOOK",
+      "step": 2,
+      "callout": false
+    },
+    {
+      "from": "APP",
+      "to": "BULK",
+      "step": 6,
+      "callout": false
+    },
+    {
+      "from": "IPAAS",
+      "to": "APIM",
+      "step": 1
+    },
+    {
+      "from": "APIM",
+      "to": "API",
+      "step": 1,
+      "label": "REST, OAuth 2.0 client credentials"
+    },
+    {
+      "from": "APIM",
+      "to": "GOV",
+      "step": 5
+    },
+    {
+      "from": "API",
+      "to": "APIM",
+      "step": 5,
+      "style": "async",
+      "label": "Outbound calls"
+    },
+    {
+      "from": "HOOK",
+      "to": "MB",
+      "step": 2,
+      "style": "async",
+      "label": "Signed webhooks (SEC-022)"
+    },
+    {
+      "from": "MB",
+      "to": "IPAAS",
+      "step": 3,
+      "style": "async"
+    },
+    {
+      "from": "IPAAS",
+      "to": "ERP",
+      "step": 3
+    },
+    {
+      "from": "IPAAS",
+      "to": "CRM",
+      "step": 4
+    },
+    {
+      "from": "IPAAS",
+      "to": "DOCS",
+      "step": 4
+    },
+    {
+      "from": "BULK",
+      "to": "SFTP",
+      "step": 6,
+      "style": "async",
+      "label": "Scheduled files (INT-107)"
+    },
+    {
+      "from": "SFTP",
+      "to": "IPAAS",
+      "step": 7,
+      "style": "async"
+    },
+    {
+      "from": "IPAAS",
+      "to": "EDP",
+      "step": 7,
+      "style": "async"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "The integration platform calls SaaS REST APIs only through the API gateway, with scoped OAuth 2.0 identities (EAS-I01, SEC-020)."
+    },
+    {
+      "n": 2,
+      "text": "The SaaS publishes signed webhooks for business events to the message broker (EAS-I02, EAS-004, SEC-022)."
+    },
+    {
+      "n": 3,
+      "text": "The integration platform consumes events and posts claim payments and GL entries to Finance / ERP (INT-103)."
+    },
+    {
+      "n": 4,
+      "text": "The integration platform keeps CRM in step (INT-102) and files retention-governed records (INT-105)."
+    },
+    {
+      "n": 5,
+      "text": "SaaS outbound calls leave through the API gateway, which brokers government verification services (INT-106)."
+    },
+    {
+      "n": 6,
+      "text": "Bulk exports are delivered as scheduled SFTP files, PGP-encrypted where sensitive (INT-107, EAS-I03)."
+    },
+    {
+      "n": 7,
+      "text": "Incremental extracts load the enterprise data platform (INT-104, EAS-I04, SAR-035)."
+    }
+  ],
+  "note": "No point-to-point integration and no direct database access (EAS-P03, EAS-I05). Every line maps to an INT-ID estimated separately.",
+  "ref_legend": "Element ID (doc 13)",
+  "meta": {
+    "Diagram": "04  |  L2 logical integration",
+    "Owner": "Client Solution Architect",
+    "Version": "0.3  Draft for vendor validation",
+    "Classification": "IN-CONFIDENCE (example)",
+    "Source": "diagrams/mermaids/Target SaaS\nIntegration Architecture.txt",
+    "Style": "Microsoft WAF design-diagram\nguidance"
+  }
+}

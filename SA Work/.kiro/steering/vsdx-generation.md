@@ -39,6 +39,7 @@ This workspace generates Visio files from Python using only the standard library
 | Geometry starts with `MoveTo`, `RelMoveTo`, `Ellipse` or `InfiniteLine`. Row `IX` values are unique | Shape not drawn or corrupt |
 | Shape IDs are unique per page, including nested shapes. `Master=` must exist in `masters.xml` | Corrupt |
 | Escape all text with `xml.sax.saxutils.escape`. No control characters | XML parse failure |
+| Multi-format text (`<cp IX="n"/>`): every Character row needs a full cell set (`Font`, `FontScale`, `Case`, `Pos`, `LangID` and so on). Only row 0 inherits from the style sheet | Rows 1+ render as tiny unreadable boxes. The validator and SVG preview do not catch this, so check a Visio export |
 
 ## Package skeleton the generator must produce
 
